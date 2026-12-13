@@ -1,5 +1,6 @@
 package com.nevermiss.user;
 
+import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,4 +28,18 @@ public class UserService {
                     return created;
                 });
     }
+
+        @Transactional(readOnly = true)
+    public User getByGoogleSub(String googleSub) {
+        return users.findByGoogleSub(googleSub)
+                .orElseThrow(() -> new IllegalStateException("Signed-in user has no database row"));
+    }
+
+    @Transactional(readOnly = true)
+    public UserSettings getSettings(UUID userId) {
+        return settings.findById(userId)
+                .orElseThrow(() -> new IllegalStateException("User has no settings row"));
+    }
+
+
 }
