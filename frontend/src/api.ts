@@ -31,3 +31,13 @@ export async function logout(): Promise<void> {
   })
   if (!res.ok) throw new Error(`Logout failed (${res.status})`)
 }
+
+export async function updateSettings(settings: Settings): Promise<Settings> {
+  const res = await fetch('/api/v1/users/me/settings', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'X-XSRF-TOKEN': csrfToken() },
+    body: JSON.stringify(settings),
+  })
+  if (!res.ok) throw new Error(`Save failed (${res.status})`)
+  return res.json()
+}

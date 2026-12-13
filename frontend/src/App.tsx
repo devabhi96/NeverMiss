@@ -3,6 +3,8 @@ import { Navigate, Route, Routes } from 'react-router'
 import { fetchMe } from './api'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
+import SettingsPage from './pages/SettingsPage'
+
 
 export default function App() {
   const { data: me, isPending, isError, refetch } = useQuery({
@@ -30,6 +32,7 @@ export default function App() {
       <Route path="/login" element={me ? <Navigate to="/" replace /> : <LoginPage />} />
       <Route path="/" element={me ? <HomePage me={me} /> : <Navigate to="/login" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="/settings" element={me ? <SettingsPage me={me} /> : <Navigate to="/login" replace />} />
     </Routes>
   )
 }

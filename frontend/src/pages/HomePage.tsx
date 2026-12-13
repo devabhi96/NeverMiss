@@ -1,5 +1,7 @@
+import { Link } from 'react-router'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { logout, type Me } from '../api'
+
 
 export default function HomePage({ me }: { me: Me }) {
   const queryClient = useQueryClient()
@@ -18,6 +20,9 @@ export default function HomePage({ me }: { me: Me }) {
         <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
           Time zone: {me.settings.timeZone} · Tone: {me.settings.defaultTone}
         </p>
+        <Link to="/settings" className="mt-4 inline-block text-sm text-blue-600 underline">
+  Settings
+</Link>
         <button
           onClick={() => signOut.mutate()}
           disabled={signOut.isPending}
@@ -30,5 +35,6 @@ export default function HomePage({ me }: { me: Me }) {
         )}
       </div>
     </main>
+    
   )
 }
