@@ -1,4 +1,7 @@
 spring:
+  logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"
   security:
     oauth2:
       client:
