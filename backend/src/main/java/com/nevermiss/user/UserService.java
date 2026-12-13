@@ -3,6 +3,10 @@ package com.nevermiss.user;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.time.ZoneId;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
 
 @Service
 public class UserService {
@@ -14,6 +18,20 @@ public class UserService {
         this.users = users;
         this.settings = settings;
     }
+
+        @Transactional
+    public UserSettings updateSettings(UUID userId, String timeZone, String defaultTone,
+                                       int bodyRetentionDays, boolean analysisEnabled) {
+        if (!ZoneId.getAvailableZoneIds().contains(timeZone)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown time zone");
+        }
+        UserSettings s = settings.findById(userId)
+                .orElseThrow(() -> new IllegalStateException("User has no settings row"));
+        s.update(timeZone, defaultTone, bodyRetentionDays, analysisEnabled);
+        return s;
+    }
+
+
 
     @Transactional
     public User upsertOnLogin(String googleSub, String email, String displayName) {

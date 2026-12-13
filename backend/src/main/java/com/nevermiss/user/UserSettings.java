@@ -44,6 +44,15 @@ public class UserSettings {
         this.userId = userId;
     }
 
+        public void update(String timeZone, String defaultTone, int bodyRetentionDays,
+                       boolean analysisEnabled) {
+        this.timeZone = timeZone;
+        this.defaultTone = defaultTone;
+        this.bodyRetentionDays = bodyRetentionDays;
+        this.analysisEnabled = analysisEnabled;
+        this.updatedAt = Instant.now();
+    }
+
     public UUID getUserId() { return userId; }
     public String getTimeZone() { return timeZone; }
     public String getDefaultTone() { return defaultTone; }
