@@ -92,6 +92,12 @@
 			<artifactId>testcontainers-postgresql</artifactId>
 			<scope>test</scope>
 		</dependency>
+				<!-- Encryption -->
+		<dependency>
+			<groupId>com.google.crypto.tink</groupId>
+			<artifactId>tink</artifactId>
+			<version>1.22.0</version>
+		</dependency>
 	</dependencies>
 
 	<build>
