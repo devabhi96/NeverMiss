@@ -1,7 +1,8 @@
 spring:
-  logging:
-  pattern:
-    level: "%5p [%X{requestId:-}]"
+  application:
+    name: nevermiss
+  config:
+    import: optional:file:../.env[.properties]
   security:
     oauth2:
       client:
@@ -10,10 +11,6 @@ spring:
             client-id: ${GOOGLE_CLIENT_ID}
             client-secret: ${GOOGLE_CLIENT_SECRET}
             scope: openid,email,profile
-  application:
-    name: nevermiss
-  config:
-    import: optional:file:../.env[.properties]
   datasource:
     url: jdbc:postgresql://localhost:5433/nevermiss
     username: nevermiss
@@ -22,3 +19,14 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+
+server:
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"
